@@ -12,7 +12,7 @@ public class Peak : TouristObject
         ElevationMeters = elevationMeters > 0 ? elevationMeters : 0;
     }
 
-    public override int CalculateStopTimeMinutes() => 40; // Отдых и фото на вершине
+    public override int CalculateStopTimeMinutes() => 20; // Подъём, отдых и фото на вершине
 
     public override string GetInfo() =>
         $"[Вершина, {ElevationMeters} м] {base.GetInfo()}";
@@ -30,7 +30,7 @@ public class Spring : TouristObject
         IsDrinkable = isDrinkable;
     }
 
-    public override int CalculateStopTimeMinutes() => 15; // Набрать воды и умыться
+    public override int CalculateStopTimeMinutes() => 5; // Набрать воды и умыться
 
     public override string GetInfo() =>
         $"[Ключ/Родник] {base.GetInfo()} | Вода: {(IsDrinkable ? "питьевая" : "техническая")}";
@@ -48,7 +48,7 @@ public class Viewpoint : TouristObject
         PanoramaDirection = panoramaDirection;
     }
 
-    public override int CalculateStopTimeMinutes() => 25; // Полюбоваться видом
+    public override int CalculateStopTimeMinutes() => 10; // Осмотр и фото на видовой точке
 
     public override string GetInfo() =>
         $"[Видовая] {base.GetInfo()} | Обзор: {PanoramaDirection}";
@@ -66,7 +66,7 @@ public class RestArea : TouristObject
         HasCampfirePlace = hasCampfirePlace;
     }
 
-    public override int CalculateStopTimeMinutes() => 50; // Полноценный привал и перекус
+    public override int CalculateStopTimeMinutes() => 30; // Перекус и отдых на привале
 
     public override string GetInfo() =>
         $"[Место отдыха] {base.GetInfo()} | Кострище: {(HasCampfirePlace ? "да" : "нет")}";
