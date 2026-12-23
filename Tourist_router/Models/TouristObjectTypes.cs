@@ -72,3 +72,27 @@ public class RestArea : TouristObject
         $"[Место отдыха] {base.GetInfo()} | Кострище: {(HasCampfirePlace ? "да" : "нет")}";
 }
 
+// 5. Стартовая точка (начало маршрута)
+public class Trailhead : TouristObject
+{
+    public bool HasParking { get; set; } // Есть ли парковка рядом
+    public string TransportHint { get; set; } = string.Empty; // Как добраться / остановка транспорта
+
+    public Trailhead() { }
+
+    public Trailhead(string name, string locationArea, string description, bool hasParking, string transportHint)
+        : base(name, locationArea, description)
+    {
+        HasParking = hasParking;
+        TransportHint = transportHint?.Trim() ?? string.Empty;
+    }
+
+    public override int CalculateStopTimeMinutes() => 5; // Сбор группы и проверка снаряжения
+
+    public override string GetInfo()
+    {
+        string transport = string.IsNullOrWhiteSpace(TransportHint) ? "не указан" : TransportHint;
+        return $"[Старт] {base.GetInfo()} | Парковка: {(HasParking ? "да" : "нет")} | Транспорт: {transport}";
+    }
+}
+

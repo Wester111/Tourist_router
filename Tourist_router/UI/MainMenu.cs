@@ -30,7 +30,7 @@ public class MainMenu
         {
             ConsoleHelper.ClearScreen();
             ConsoleHelper.PrintHeader("СИСТЕМА УПРАВЛЕНИЯ ТУРИСТИЧЕСКИМИ МАРШРУТАМИ");
-            Console.WriteLine("1. Туристические точки (вершины, ключи, видовые, места отдыха)");
+            Console.WriteLine("1. Туристические точки (вершины, ключи, видовые, места отдыха, старты)");
             Console.WriteLine("2. Маршруты");
             Console.WriteLine("3. Поиск маршрутов");
             Console.WriteLine("4. Сортировка маршрутов");
@@ -112,7 +112,8 @@ public class MainMenu
         Console.WriteLine("  2. Ключ / родник");
         Console.WriteLine("  3. Видовая точка");
         Console.WriteLine("  4. Место отдыха");
-        int type = ConsoleHelper.ReadInt("Выберите тип: ", 1, 4);
+        Console.WriteLine("  5. Стартовая точка (начало маршрута)");
+        int type = ConsoleHelper.ReadInt("Выберите тип: ", 1, 5);
 
         string name = ConsoleHelper.ReadNonEmptyString("Название: ");
         string area = ConsoleHelper.ReadNonEmptyString("Район / хребет / урочище: ");
@@ -125,7 +126,8 @@ public class MainMenu
                 1 => CreatePeak(name, area, description),
                 2 => CreateSpring(name, area, description),
                 3 => CreateViewpoint(name, area, description),
-                _ => CreateRestArea(name, area, description)
+                4 => CreateRestArea(name, area, description),
+                _ => CreateTrailhead(name, area, description)
             };
 
             _objectService.Add(touristObject);
@@ -163,6 +165,13 @@ public class MainMenu
     {
         bool campfire = ConsoleHelper.ReadYesNo("Есть кострище / мангал?");
         return new RestArea(name, area, description, campfire);
+    }
+
+    private static Trailhead CreateTrailhead(string name, string area, string description)
+    {
+        bool parking = ConsoleHelper.ReadYesNo("Есть парковка рядом?");
+        string transport = ConsoleHelper.ReadOptionalString("Как добраться / транспорт (необязательно): ");
+        return new Trailhead(name, area, description, parking, transport);
     }
 
     private void DeleteObject()

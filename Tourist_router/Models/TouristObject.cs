@@ -7,6 +7,7 @@ namespace TouristRouteManager.Models;
 [JsonDerivedType(typeof(Spring), typeDiscriminator: "spring")]
 [JsonDerivedType(typeof(Viewpoint), typeDiscriminator: "viewpoint")]
 [JsonDerivedType(typeof(RestArea), typeDiscriminator: "rest_area")]
+[JsonDerivedType(typeof(Trailhead), typeDiscriminator: "trailhead")]
 public abstract class TouristObject
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -31,7 +32,7 @@ public abstract class TouristObject
 
     public virtual string GetInfo()
     {
-        return $"{Name} ({LocationArea}) — привал ~{CalculateStopTimeMinutes()} мин.";
+        return $"{Name} ({LocationArea}) — остановка ~{CalculateStopTimeMinutes()} мин.";
     }
 }
 
